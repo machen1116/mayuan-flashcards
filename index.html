@@ -1,0 +1,2845 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>马原速记卡</title>
+    <style>
+        /* ============ CSS 变量（默认：深色科技） ============ */
+        :root {
+            --bg: #0b0f1a;
+            --bg-gradient-1: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99,102,241,0.15), transparent);
+            --bg-gradient-2: radial-gradient(ellipse 60% 40% at 80% 100%, rgba(168,85,247,0.08), transparent);
+            --text: #e0e8ff;
+            --text-secondary: rgba(255,255,255,0.5);
+            --text-muted: rgba(200,210,240,0.7);
+            --card-bg: rgba(255,255,255,0.03);
+            --card-border: rgba(255,255,255,0.06);
+            --card-blur: blur(24px);
+            --card-shadow: 0 4px 24px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.05);
+            --card-hover-shadow: 0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+            --accent: #818cf8;
+            --accent2: #a855f7;
+            --accent-bg: rgba(99,102,241,0.2);
+            --accent-bg-2: rgba(168,85,247,0.15);
+            --accent-border: rgba(99,102,241,0.3);
+            --danger: #fb923c;
+            --danger-bg: rgba(251,146,60,0.15);
+            --danger-border: rgba(251,146,60,0.2);
+            --success: #34d399;
+            --success-bg: rgba(52,211,153,0.15);
+            --success-border: rgba(52,211,153,0.25);
+            --wrong: #f87171;
+            --wrong-bg: rgba(255,180,180,0.06);
+            --wrong-border: rgba(255,180,180,0.08);
+            --stat-bg: rgba(255,255,255,0.02);
+            --stat-border: rgba(255,255,255,0.04);
+            --stat-highlight-bg: linear-gradient(135deg, rgba(99,102,241,0.06), rgba(168,85,247,0.03));
+            --stat-highlight-border: rgba(99,102,241,0.12);
+            --progress-bg: rgba(255,255,255,0.05);
+            --progress-fill: linear-gradient(90deg, #6366f1 0%, #a855f7 100%);
+            --scrollbar-thumb: rgba(99,102,241,0.3);
+            --scrollbar-thumb-hover: rgba(99,102,241,0.5);
+            --footer-copyright: #334155;
+            --footer-badge-bg: rgba(255,255,255,0.03);
+            --footer-badge-border: rgba(255,255,255,0.05);
+            --footer-dot: #34d399;
+            --footer-text: #94a3b8;
+            --particle-opacity: 1;
+            --icon-color-card: #818cf8;
+            --icon-color-recite: #818cf8;
+            --icon-color-random: #fb923c;
+            --icon-color-wrong: #fb923c;
+            --icon-bg-card: rgba(99,102,241,0.3);
+            --icon-bg-recite: rgba(99,102,241,0.25);
+            --icon-bg-random: rgba(249,115,22,0.25);
+            --icon-bg-wrong: rgba(251,146,60,0.25);
+            --card-front-bg: linear-gradient(135deg, rgba(99,102,241,0.12) 0%, rgba(168,85,247,0.08) 100%);
+            --card-front-border: rgba(99,102,241,0.2);
+            --card-back-bg: linear-gradient(135deg, rgba(168,85,247,0.1) 0%, rgba(99,102,241,0.08) 100%);
+            --card-back-border: rgba(168,85,247,0.2);
+            --analysis-border: rgba(167,139,250,0.4);
+            --analysis-label: #a0b8ff;
+            --analysis-text: #d0daef;
+            --recite-item-bg: rgba(99,102,241,0.08);
+            --recite-item-border: rgba(99,102,241,0.4);
+            --back-btn-color: rgba(200,215,245,0.8);
+            --back-btn-hover: #a0b8ff;
+            --transition-speed: 0.5s;
+        }
+
+        /* ============ 主题：纯黑 OLED ============ */
+        [data-theme="oled"] {
+            --bg: #000000;
+            --bg-gradient-1: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99,102,241,0.1), transparent);
+            --bg-gradient-2: radial-gradient(ellipse 60% 40% at 80% 100%, rgba(168,85,247,0.05), transparent);
+            --text: #ffffff;
+            --text-secondary: rgba(255,255,255,0.4);
+            --text-muted: rgba(220,230,255,0.6);
+            --card-bg: rgba(255,255,255,0.02);
+            --card-border: rgba(255,255,255,0.04);
+            --card-blur: blur(16px);
+            --card-shadow: 0 4px 24px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.03);
+            --card-hover-shadow: 0 8px 32px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06);
+            --accent: #6366f1;
+            --accent2: #8b5cf6;
+            --accent-bg: rgba(99,102,241,0.15);
+            --accent-bg-2: rgba(168,85,247,0.1);
+            --accent-border: rgba(99,102,241,0.2);
+            --danger: #f97316;
+            --danger-bg: rgba(249,115,22,0.12);
+            --danger-border: rgba(249,115,22,0.15);
+            --success: #22c55e;
+            --success-bg: rgba(34,197,94,0.12);
+            --success-border: rgba(34,197,94,0.2);
+            --wrong: #ef4444;
+            --wrong-bg: rgba(255,150,150,0.04);
+            --wrong-border: rgba(255,150,150,0.06);
+            --stat-bg: rgba(255,255,255,0.01);
+            --stat-border: rgba(255,255,255,0.03);
+            --stat-highlight-bg: linear-gradient(135deg, rgba(99,102,241,0.04), rgba(168,85,247,0.02));
+            --stat-highlight-border: rgba(99,102,241,0.08);
+            --progress-bg: rgba(255,255,255,0.03);
+            --scrollbar-thumb: rgba(99,102,241,0.2);
+            --scrollbar-thumb-hover: rgba(99,102,241,0.35);
+            --footer-copyright: #1a1a1a;
+            --footer-badge-bg: rgba(255,255,255,0.02);
+            --footer-badge-border: rgba(255,255,255,0.03);
+            --particle-opacity: 0.6;
+            --card-front-bg: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(168,85,247,0.05) 100%);
+            --card-front-border: rgba(99,102,241,0.15);
+            --card-back-bg: linear-gradient(135deg, rgba(168,85,247,0.06) 0%, rgba(99,102,241,0.05) 100%);
+            --card-back-border: rgba(168,85,247,0.15);
+            --analysis-border: rgba(167,139,250,0.25);
+            --recite-item-bg: rgba(99,102,241,0.05);
+            --recite-item-border: rgba(99,102,241,0.25);
+            --back-btn-color: rgba(200,210,255,0.6);
+            --back-btn-hover: #a0b8ff;
+            --transition-speed: 0.5s;
+        }
+
+        /* ============ 主题：纸张护眼 ============ */
+        [data-theme="paper"] {
+            --bg: #f5f0e8;
+            --bg-gradient-1: none;
+            --bg-gradient-2: none;
+            --text: #2c2c2c;
+            --text-secondary: #8a8a7a;
+            --text-muted: #5a5a5a;
+            --card-bg: #ffffff;
+            --card-border: rgba(0,0,0,0.06);
+            --card-blur: blur(0px);
+            --card-shadow: 0 2px 12px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.8);
+            --card-hover-shadow: 0 4px 20px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.9);
+            --accent: #8b7355;
+            --accent2: #a0845c;
+            --accent-bg: rgba(139,115,85,0.1);
+            --accent-bg-2: rgba(160,132,92,0.07);
+            --accent-border: rgba(139,115,85,0.2);
+            --danger: #c45c3e;
+            --danger-bg: rgba(196,92,62,0.08);
+            --danger-border: rgba(196,92,62,0.15);
+            --success: #5a8a5e;
+            --success-bg: rgba(90,138,94,0.08);
+            --success-border: rgba(90,138,94,0.2);
+            --wrong: #c45c3e;
+            --wrong-bg: rgba(196,92,62,0.04);
+            --wrong-border: rgba(196,92,62,0.08);
+            --stat-bg: rgba(0,0,0,0.02);
+            --stat-border: rgba(0,0,0,0.05);
+            --stat-highlight-bg: linear-gradient(135deg, rgba(139,115,85,0.06), rgba(160,132,92,0.03));
+            --stat-highlight-border: rgba(139,115,85,0.12);
+            --progress-bg: rgba(0,0,0,0.06);
+            --progress-fill: linear-gradient(90deg, #8b7355 0%, #a0845c 100%);
+            --scrollbar-thumb: rgba(139,115,85,0.2);
+            --scrollbar-thumb-hover: rgba(139,115,85,0.35);
+            --footer-copyright: #8a8a7a;
+            --footer-badge-bg: rgba(0,0,0,0.03);
+            --footer-badge-border: rgba(0,0,0,0.06);
+            --footer-dot: #5a8a5e;
+            --footer-text: #5a5a5a;
+            --particle-opacity: 0;
+            --icon-color-card: #8b7355;
+            --icon-color-recite: #8b7355;
+            --icon-color-random: #a0845c;
+            --icon-color-wrong: #c45c3e;
+            --icon-bg-card: rgba(139,115,85,0.12);
+            --icon-bg-recite: rgba(139,115,85,0.08);
+            --icon-bg-random: rgba(160,132,92,0.12);
+            --icon-bg-wrong: rgba(196,92,62,0.1);
+            --card-front-bg: #faf8f4;
+            --card-front-border: rgba(0,0,0,0.06);
+            --card-back-bg: #f5f2ea;
+            --card-back-border: rgba(0,0,0,0.05);
+            --analysis-border: rgba(139,115,85,0.2);
+            --analysis-label: #8b7355;
+            --analysis-text: #3a3a3a;
+            --recite-item-bg: rgba(139,115,85,0.05);
+            --recite-item-border: rgba(139,115,85,0.2);
+            --back-btn-color: #5a5a5a;
+            --back-btn-hover: #2c2c2c;
+            --transition-speed: 0.5s;
+        }
+
+        /* ============ 全局 ============ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px 10px;
+            color: var(--text);
+            overflow-x: hidden;
+            background-image: var(--bg-gradient-1), var(--bg-gradient-2);
+            transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: var(--particle-opacity);
+            transition: opacity 0.8s ease;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+            margin: 20px auto 40px auto;
+        }
+
+        /* ============ 玻璃卡片基础 ============ */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: var(--card-blur);
+            -webkit-backdrop-filter: var(--card-blur);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1), background var(--transition-speed) ease, border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: opacity var(--transition-speed) ease;
+        }
+
+        [data-theme="paper"] .glass-card::before {
+            opacity: 0.3;
+        }
+
+        /* ============ 头部区域 ============ */
+        .header {
+            text-align: center;
+            padding: 24px 40px 8px;
+            position: relative;
+        }
+
+        .theme-toggle-btn {
+            position: absolute;
+            top: 28px;
+            right: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--card-border);
+            background: var(--card-bg);
+            backdrop-filter: var(--card-blur);
+            -webkit-backdrop-filter: var(--card-blur);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+        }
+
+        .theme-toggle-btn:hover {
+            transform: scale(1.1);
+            border-color: var(--accent);
+        }
+
+        .theme-toggle-btn:active {
+            transform: scale(0.95);
+        }
+
+        .header-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 16px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(99,102,241,0.35);
+            position: relative;
+            transition: box-shadow var(--transition-speed) ease;
+        }
+
+        [data-theme="paper"] .header-icon {
+            box-shadow: 0 4px 16px rgba(139,115,85,0.25);
+        }
+
+        .header-icon::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(99,102,241,0.5), rgba(168,85,247,0.5));
+            z-index: -1;
+            filter: blur(8px);
+            opacity: 0.6;
+            transition: opacity var(--transition-speed) ease;
+        }
+
+        [data-theme="paper"] .header-icon::after {
+            opacity: 0.3;
+        }
+
+        .header-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: #fff;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 400;
+            transition: color var(--transition-speed) ease;
+        }
+
+        /* ============ 主题选择器弹窗 ============ */
+        .theme-picker-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .theme-picker-overlay.active {
+            display: flex;
+            animation: overlayFadeIn 0.25s ease forwards;
+        }
+
+        @keyframes overlayFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .theme-picker {
+            background: var(--card-bg);
+            backdrop-filter: var(--card-blur);
+            -webkit-backdrop-filter: var(--card-blur);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 24px;
+            width: 300px;
+            box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+            animation: slideUp 0.3s ease forwards;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .theme-picker-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            text-align: center;
+            margin-bottom: 20px;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .theme-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .theme-option {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: var(--stat-bg);
+            border: 1px solid var(--stat-border);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .theme-option:hover {
+            background: var(--accent-bg);
+            border-color: var(--accent-border);
+        }
+
+        .theme-option.active {
+            background: var(--accent-bg);
+            border-color: var(--accent);
+        }
+
+        .theme-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .theme-dot.dark {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+        }
+
+        .theme-dot.oled {
+            background: #000000;
+            border: 1px solid #333;
+        }
+
+        .theme-dot.paper {
+            background: #f5f0e8;
+            border: 1px solid #d0c8b8;
+        }
+
+        .theme-option.active .theme-dot::after {
+            content: '✓';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #fff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        [data-theme="paper"] .theme-option.active .theme-dot::after {
+            color: #2c2c2c;
+            text-shadow: none;
+        }
+
+        .theme-option-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .theme-option-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            transition: color var(--transition-speed) ease;
+        }
+
+        .theme-option-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            transition: color var(--transition-speed) ease;
+        }
+
+        /* ============ 模式选择按钮 ============ */
+        .mode-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mode-btn {
+            padding: 24px 12px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1), background var(--transition-speed) ease, border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+            font-weight: 600;
+            width: 100%;
+            color: var(--text);
+            background: var(--card-bg);
+            backdrop-filter: var(--card-blur);
+            -webkit-backdrop-filter: var(--card-blur);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 110px;
+            box-sizing: border-box;
+        }
+
+        .mode-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: opacity var(--transition-speed) ease;
+        }
+
+        [data-theme="paper"] .mode-btn::before {
+            opacity: 0.3;
+        }
+
+        .mode-btn:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255,255,255,0.12);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        [data-theme="paper"] .mode-btn:hover {
+            border-color: rgba(0,0,0,0.1);
+        }
+
+        .mode-btn:active {
+            transform: translateY(0);
+        }
+
+        .mode-btn.card-mode {
+            background: linear-gradient(135deg, var(--accent-bg) 0%, var(--accent-bg-2) 100%);
+            border: 1px solid var(--accent-border);
+        }
+
+        .mode-btn.recite-mode {
+            background: linear-gradient(135deg, var(--accent-bg) 0%, var(--accent-bg-2) 100%);
+            border: 1px solid rgba(99,102,241,0.2);
+        }
+
+        [data-theme="paper"] .mode-btn.recite-mode {
+            border: 1px solid var(--accent-border);
+        }
+
+        .mode-btn.wrong-mode {
+            background: linear-gradient(135deg, var(--danger-bg) 0%, rgba(234,179,8,0.1) 100%);
+            border: 1px solid var(--danger-border);
+        }
+
+        .mode-btn.random-mode {
+            background: linear-gradient(135deg, var(--danger-bg) 0%, rgba(245,158,11,0.1) 100%);
+            border: 1px solid var(--danger-border);
+        }
+
+        .mode-btn-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mode-btn-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            flex-shrink: 0;
+            transition: background var(--transition-speed) ease;
+        }
+
+        .mode-btn.card-mode .mode-btn-icon {
+            background: var(--icon-bg-card);
+        }
+
+        .mode-btn.recite-mode .mode-btn-icon {
+            background: var(--icon-bg-recite);
+        }
+
+        .mode-btn.wrong-mode .mode-btn-icon {
+            background: var(--icon-bg-wrong);
+        }
+
+        .mode-btn.random-mode .mode-btn-icon {
+            background: var(--icon-bg-random);
+        }
+
+        .mode-btn-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke-width: 2;
+            fill: none;
+            transition: stroke var(--transition-speed) ease;
+        }
+
+        .mode-btn.card-mode .mode-btn-icon svg {
+            stroke: var(--icon-color-card);
+        }
+
+        .mode-btn.recite-mode .mode-btn-icon svg {
+            stroke: var(--icon-color-recite);
+        }
+
+        .mode-btn.wrong-mode .mode-btn-icon svg {
+            stroke: var(--icon-color-wrong);
+        }
+
+        .mode-btn.random-mode .mode-btn-icon svg {
+            stroke: var(--icon-color-random);
+        }
+
+        .mode-btn-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .mode-btn-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text);
+            display: block;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .mode-btn-subtitle {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            display: block;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .mode-btn-badge {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            min-width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            border-radius: 10px;
+            font-size: 11px;
+            color: #fff;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 6px;
+            box-shadow: 0 2px 8px rgba(234,88,12,0.4);
+            transition: background var(--transition-speed) ease;
+        }
+
+        [data-theme="paper"] .mode-btn-badge {
+            background: linear-gradient(135deg, #c45c3e, #a04030);
+        }
+
+        /* 两列按钮容器：随机 + 错题 */
+        .mode-btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .mode-btn-row .mode-btn {
+            /* 继承基础样式，无需覆盖 */
+        }
+
+        .mode-btn-row .mode-btn .mode-btn-content {
+            /* 继承基础样式 */
+        }
+
+        .mode-btn-row .mode-btn-icon {
+            /* 继承基础样式 */
+        }
+
+        .mode-btn-row .mode-btn-icon svg {
+            /* 继承基础样式 */
+        }
+
+        .mode-btn-row .mode-btn-text {
+            /* 继承基础样式 */
+        }
+
+        /* ============ 卡片容器 ============ */
+        .card-container {
+            display: none;
+            position: relative;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: var(--card-blur);
+            -webkit-backdrop-filter: var(--card-blur);
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            min-height: 55vh;
+            max-height: 65vh;
+            height: auto;
+            perspective: 1000px;
+            cursor: pointer;
+            position: relative;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.4s ease, opacity 0.4s ease, background var(--transition-speed) ease, border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: opacity var(--transition-speed) ease;
+        }
+
+        [data-theme="paper"] .card::before {
+            opacity: 0.3;
+        }
+
+        .card.slide-out-left {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+
+        .card.slide-out-right {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        .card.slide-in-left {
+            transform: translateX(-100%);
+            opacity: 0;
+            animation: slideInFromLeft 0.4s ease forwards;
+        }
+
+        .card.slide-in-right {
+            transform: translateX(100%);
+            opacity: 0;
+            animation: slideInFromRight 0.4s ease forwards;
+        }
+
+        @keyframes slideInFromLeft {
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInFromRight {
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            min-height: 55vh;
+            max-height: 65vh;
+            text-align: center;
+            transition: transform 0.6s, transform var(--transition-speed) ease;
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            top: 0;
+            bottom: 0;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            color: var(--text);
+            overflow-y: auto;
+            transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        .card-front {
+            background: var(--card-front-bg);
+            border: 1px solid var(--card-front-border);
+        }
+
+        .card-back {
+            background: var(--card-back-bg);
+            border: 1px solid var(--card-back-border);
+            transform: rotateY(180deg);
+            justify-content: center;
+        }
+
+        .card-content {
+            font-size: 1.05em;
+            line-height: 1.8;
+            max-width: 100%;
+            word-wrap: break-word;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: var(--text);
+            padding: 24px 20px;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .card-source {
+            font-size: 0.85em;
+            opacity: 0.7;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--card-border);
+            width: 100%;
+            text-align: left;
+            color: var(--text-secondary);
+            padding: 15px 20px;
+            transition: color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+        }
+
+        .card-hint {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-size: 0.85em;
+            opacity: 0.5;
+            color: var(--text-secondary);
+            transition: color var(--transition-speed) ease;
+        }
+
+        /* ============ 卡片背面两段式布局 ============ */
+        .back-answer {
+            padding: 24px 20px;
+            line-height: 1.8;
+            font-size: 1.05em;
+            color: var(--text);
+            flex-shrink: 0;
+            text-align: center;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .back-answer .answer-text {
+            font-size: 1em;
+            line-height: 1.8;
+        }
+
+        /* ============ 控制按钮 ============ */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .controls button {
+            flex: 1;
+            min-width: 70px;
+            padding: 12px 15px;
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1), background var(--transition-speed) ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+            font-weight: 600;
+            background: var(--card-bg);
+            color: var(--text-muted);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .controls button:hover {
+            transform: translateY(-2px);
+            background: var(--accent-bg);
+            box-shadow: 0 5px 15px rgba(99,102,241,0.15);
+        }
+
+        .controls button:active {
+            transform: translateY(0);
+        }
+
+        .btn-prev {
+            background: rgba(180,180,180,0.1);
+        }
+
+        [data-theme="paper"] .btn-prev {
+            background: rgba(0,0,0,0.04);
+            color: #5a5a5a;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, var(--accent-bg) 0%, var(--accent-bg-2) 100%);
+            border-color: var(--accent-border);
+            color: var(--accent);
+        }
+
+        .btn-mastered {
+            background: linear-gradient(135deg, var(--success-bg) 0%, rgba(16,185,129,0.1) 100%);
+            border-color: var(--success-border);
+            color: var(--success);
+        }
+
+        .btn-wrong {
+            background: linear-gradient(135deg, var(--danger-bg) 0%, rgba(239,68,68,0.1) 100%);
+            border-color: var(--danger-border);
+            color: var(--danger);
+        }
+
+        /* ============ 进度条 ============ */
+        .progress {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-muted);
+            font-size: 0.95em;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--progress-bg);
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+            transition: background var(--transition-speed) ease;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--progress-fill);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 20px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
+            animation: progressGlow 1.5s ease-in-out infinite;
+        }
+
+        [data-theme="paper"] .progress-fill::after {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5));
+        }
+
+        @keyframes progressGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* ============ 背诵模式容器 ============ */
+        .recite-container {
+            display: none;
+        }
+
+        .recite-content {
+            background: var(--card-bg);
+            backdrop-filter: var(--card-blur);
+            -webkit-backdrop-filter: var(--card-blur);
+            border: 1px solid var(--card-border);
+            padding: 25px;
+            border-radius: 20px;
+            min-height: 55vh;
+            max-height: 65vh;
+            overflow-y: auto;
+            line-height: 2;
+            font-size: 0.95em;
+            color: var(--text);
+            transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        .recite-content .item {
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            background: var(--recite-item-bg);
+            border-radius: 12px;
+            border-left: 4px solid var(--recite-item-border);
+            color: var(--text);
+            transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        /* ============ 背诵模式章节选择 ============ */
+        .recite-chapter-selector {
+            min-height: 55vh;
+            max-height: 65vh;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .chapter-btn {
+            background: var(--card-bg);
+            backdrop-filter: var(--card-blur);
+            -webkit-backdrop-filter: var(--card-blur);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 20px 15px;
+            font-size: 1em;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .chapter-btn:hover {
+            background: var(--accent-bg);
+            border-color: var(--accent-border);
+            transform: translateY(-2px);
+        }
+
+        /* ============ 错题容器 ============ */
+        .wrong-container {
+            display: none;
+        }
+
+        .wrong-list {
+            background: var(--card-bg);
+            backdrop-filter: var(--card-blur);
+            -webkit-backdrop-filter: var(--card-blur);
+            border: 1px solid var(--wrong-border);
+            padding: 20px;
+            border-radius: 20px;
+            min-height: 55vh;
+            max-height: 65vh;
+            overflow-y: auto;
+            transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease;
+        }
+
+        .wrong-item {
+            background: var(--wrong-bg);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            border-left: 4px solid rgba(239,68,68,0.4);
+            color: var(--text);
+            transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        [data-theme="paper"] .wrong-item {
+            border-left-color: rgba(196,92,62,0.3);
+        }
+
+        /* ============ 学习统计 ============ */
+        .stats-section {
+            padding: 24px;
+        }
+
+        .stats-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .stats-header svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--accent);
+            stroke-width: 2;
+            fill: none;
+            transition: stroke var(--transition-speed) ease;
+        }
+
+        .stats-header span {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: color var(--transition-speed) ease;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 16px 12px;
+            border-radius: 16px;
+            background: var(--stat-bg);
+            border: 1px solid var(--stat-border);
+            position: relative;
+            transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease;
+        }
+
+        .stat-item.highlight {
+            background: var(--stat-highlight-bg);
+            border: 1px solid var(--stat-highlight-border);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .stat-number.gradient {
+            background: linear-gradient(to bottom, #e0e7ff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        [data-theme="paper"] .stat-number.gradient {
+            background: linear-gradient(to bottom, #6b5a3a, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-number.accent {
+            background: linear-gradient(to bottom, #fed7aa, var(--danger));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        [data-theme="paper"] .stat-number.accent {
+            background: linear-gradient(to bottom, #d4a07a, var(--danger));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-number.success {
+            background: linear-gradient(to bottom, #a7f3d0, var(--success));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-number.danger {
+            background: linear-gradient(to bottom, #fecaca, var(--wrong));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 400;
+            transition: color var(--transition-speed) ease;
+        }
+
+        /* ============ 返回按钮 ============ */
+        .back-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--back-btn-color);
+            font-size: 0.9em;
+            cursor: pointer;
+            padding: 8px 0;
+            margin-bottom: 15px;
+            text-align: left;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover {
+            color: var(--back-btn-hover);
+        }
+
+        /* ============ 底部 ============ */
+        .footer {
+            text-align: center;
+            padding: 16px 0;
+        }
+
+        .footer .copyright {
+            font-size: 12px;
+            color: var(--footer-copyright);
+            margin-bottom: 8px;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .footer .learners {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--footer-badge-bg);
+            border: 1px solid var(--footer-badge-border);
+            padding: 6px 16px;
+            border-radius: 20px;
+            transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease;
+        }
+
+        .footer .learners .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--footer-dot);
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(52,211,153,0.5);
+            animation: pulse 2s infinite;
+            transition: background var(--transition-speed) ease;
+        }
+
+        [data-theme="paper"] .footer .learners .dot {
+            box-shadow: 0 0 8px rgba(90,138,94,0.4);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(0.9); }
+        }
+
+        .footer .learners span {
+            font-size: 13px;
+            color: var(--footer-text);
+            transition: color var(--transition-speed) ease;
+        }
+
+        .footer .learners .num {
+            color: var(--footer-dot);
+            font-weight: 600;
+        }
+
+        /* ============ 涟漪效果 ============ */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            transform: scale(0);
+            animation: ripple 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        [data-theme="paper"] .ripple {
+            background: rgba(0,0,0,0.08);
+        }
+
+        @keyframes ripple {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* ============ 自定义滚动条 ============ */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 2px;
+            transition: background var(--transition-speed) ease;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--scrollbar-thumb-hover);
+        }
+
+        /* ============ 响应式 ============ */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .mode-btn {
+                padding: 18px 20px;
+            }
+
+            .card-front, .card-back {
+                min-height: 45vh;
+            }
+
+            .controls button {
+                min-width: 60px;
+                padding: 10px 12px;
+                font-size: 0.85em;
+            }
+
+            .stat-number {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- 主题选择器弹窗 -->
+    <div class="theme-picker-overlay" id="themePickerOverlay" onclick="closeThemePicker(event)">
+        <div class="theme-picker" onclick="event.stopPropagation()">
+            <div class="theme-picker-title">选择主题</div>
+            <div class="theme-options">
+                <div class="theme-option" data-theme="dark" onclick="selectTheme('dark')">
+                    <div class="theme-dot dark"></div>
+                    <div class="theme-option-text">
+                        <span class="theme-option-name">深色科技</span>
+                        <span class="theme-option-desc">默认 · 紫蓝渐变</span>
+                    </div>
+                </div>
+                <div class="theme-option" data-theme="oled" onclick="selectTheme('oled')">
+                    <div class="theme-dot oled"></div>
+                    <div class="theme-option-text">
+                        <span class="theme-option-name">纯黑 OLED</span>
+                        <span class="theme-option-desc">省电 · 极致黑</span>
+                    </div>
+                </div>
+                <div class="theme-option" data-theme="paper" onclick="selectTheme('paper')">
+                    <div class="theme-dot paper"></div>
+                    <div class="theme-option-text">
+                        <span class="theme-option-name">纸张护眼</span>
+                        <span class="theme-option-desc">暖黄 · 长时间阅读</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <div class="header-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                    <line x1="10" y1="10" x2="16" y2="10"/>
+                    <line x1="10" y1="14" x2="14" y2="14"/>
+                </svg>
+            </div>
+            <h1 id="pageTitle" ontouchstart="handleTitleTouchStart(event)" ontouchend="handleTitleTouchEnd(event)" onmousedown="handleTitleMouseDown(event)" onmouseup="handleTitleMouseUp(event)" onmouseleave="handleTitleMouseUp(event)">马原速记卡</h1>
+            <p>马克思主义基本原理 · 110题速记</p>
+            <button class="theme-toggle-btn" onclick="openThemePicker()" title="切换主题">🎨</button>
+        </div>
+
+        <!-- 模式选择 -->
+        <div class="mode-selector" id="modeSelector">
+            <button class="mode-btn card-mode" onclick="createRipple(event, this); startCardMode();">
+                <div class="mode-btn-content">
+                    <div class="mode-btn-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        </svg>
+                    </div>
+                    <div class="mode-btn-text">
+                        <span class="mode-btn-title">卡片模式</span>
+                        <span class="mode-btn-subtitle">3D翻转 · 智能记忆</span>
+                    </div>
+                </div>
+            </button>
+
+            <button class="mode-btn recite-mode" onclick="createRipple(event, this); startReciteMode();">
+                <div class="mode-btn-content">
+                    <div class="mode-btn-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                        </svg>
+                    </div>
+                    <div class="mode-btn-text">
+                        <span class="mode-btn-title">背诵模式</span>
+                        <span class="mode-btn-subtitle">知识点梳理 · 高效背诵</span>
+                    </div>
+                </div>
+            </button>
+
+            <!-- 随机模式 + 错题回顾：两列并排 -->
+            <div class="mode-btn-row">
+                <button class="mode-btn random-mode" onclick="createRipple(event, this); startRandomMode();">
+                    <div class="mode-btn-content">
+                        <div class="mode-btn-icon">
+                            <svg viewBox="0 0 24 24">
+                                <polyline points="16 3 21 3 21 8"/>
+                                <line x1="4" y1="20" x2="21" y2="3"/>
+                                <polyline points="21 16 21 21 16 21"/>
+                                <line x1="15" y1="15" x2="21" y2="21"/>
+                                <line x1="4" y1="4" x2="9" y2="9"/>
+                            </svg>
+                        </div>
+                        <div class="mode-btn-text">
+                            <span class="mode-btn-title">随机模式</span>
+                            <span class="mode-btn-subtitle">完全打乱</span>
+                        </div>
+                    </div>
+                </button>
+
+                <button class="mode-btn wrong-mode" onclick="createRipple(event, this); startWrongMode();">
+                    <div class="mode-btn-content">
+                        <div class="mode-btn-icon" style="position:relative">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 6h18"/>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                <line x1="10" y1="11" x2="10" y2="17"/>
+                                <line x1="14" y1="11" x2="14" y2="17"/>
+                            </svg>
+                            <span class="mode-btn-badge" id="wrongBadge">0</span>
+                        </div>
+                        <div class="mode-btn-text">
+                            <span class="mode-btn-title">错题回顾</span>
+                            <span class="mode-btn-subtitle">查漏补缺</span>
+                        </div>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- 返回按钮 -->
+        <button class="back-btn" id="backBtn" onclick="backToMenu()">⬅ 返回模式选择</button>
+
+        <!-- 卡片容器 -->
+        <div class="card-container" id="cardContainer">
+            <div class="card" id="card" onclick="flipCard()">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-content" id="cardFrontContent">点击开始</div>
+                        <div class="card-hint">点击显示答案</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="back-answer" id="backAnswer">
+                            <div class="answer-text" id="backAnswerText"></div>
+                        </div>
+                        <div class="card-hint">点击返回问题</div>
+                    </div>
+                </div>
+            </div>
+            <div class="controls">
+                <button class="btn-prev" onclick="createRipple(event, this); prevCard()">⬅ 上一个</button>
+                <button class="btn-wrong" onclick="createRipple(event, this); markWrong()">错题</button>
+                <button class="btn-mastered" onclick="createRipple(event, this); markMastered()">掌握</button>
+                <button class="btn-next" onclick="createRipple(event, this); nextCard()">下一个 ➡</button>
+            </div>
+            <div class="progress">
+                <span id="progressText">0 / 0</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 背诵模式容器 -->
+        <div class="recite-container" id="reciteContainer">
+            <!-- 章节选择 -->
+            <div class="recite-chapter-selector" id="reciteChapterSelector"></div>
+            <!-- 章节内容 -->
+            <div class="recite-content" id="reciteContent" style="display: none;"></div>
+            <div class="controls" id="reciteControls" style="display: none;">
+                <button class="btn-prev" onclick="createRipple(event, this); backToReciteChapters()">⬅ 返回章节</button>
+            </div>
+        </div>
+
+        <!-- 错题容器 -->
+        <div class="wrong-container" id="wrongContainer">
+            <div class="wrong-list" id="wrongList"></div>
+            <div class="controls">
+                <button class="btn-prev" onclick="createRipple(event, this); clearWrongList()">🗑️ 清空错题</button>
+                <button class="btn-next" onclick="createRipple(event, this); exportWrongList()">📥 导出错题</button>
+            </div>
+        </div>
+
+        <!-- 学习统计 -->
+        <div class="glass-card stats-section" id="statsContainer">
+            <div class="stats-header">
+                <svg viewBox="0 0 24 24">
+                    <path d="M18 20V10"/>
+                    <path d="M12 20V4"/>
+                    <path d="M6 20v-6"/>
+                </svg>
+                <span>学习统计</span>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item highlight">
+                    <div class="stat-number gradient" id="totalCards">0</div>
+                    <div class="stat-label">总卡片数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number success" id="masteredCards">0</div>
+                    <div class="stat-label">已掌握</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number danger" id="wrongCards">0</div>
+                    <div class="stat-label">错题数</div>
+                </div>
+                <div class="stat-item highlight">
+                    <div class="stat-number accent" id="accuracy">0%</div>
+                    <div class="stat-label">正确率</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer">
+            <div class="copyright">© 2026 马辰老师出品</div>
+            <div class="learners">
+                <div class="dot"></div>
+                <span>已有 <span class="num" id="visitCount">0</span> 人加入学习</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+// 马克思主义基本原理 知识卡片数据
+// 共 110 题
+
+const cardData = {
+  "导论": [
+    {
+      "front": "（）是我们立党立国、兴党兴国的根本指导思想。",
+      "back": "马克思主义"
+    },
+    {
+      "front": "马克思主义的三个基本组成部分是（）、（）和（）。",
+      "back": "马克思主义哲学、马克思主义政治经济学、科学社会主义"
+    },
+    {
+      "front": "马克思主义创立的直接理论来源是（）、（）和（）。",
+      "back": "德国古典哲学、英国古典政治经济学、英法空想社会主义"
+    },
+    {
+      "front": "（）和（）是马克思主义创立者。",
+      "back": "马克思、恩格斯"
+    },
+    {
+      "front": "马克思主义的鲜明特征包括（）、（）、（）、（）和（）。",
+      "back": "科学性、革命性、实践性、人民性、发展性"
+    },
+    {
+      "front": "马克思主义产生于（）世纪（）年代。",
+      "back": "19、40"
+    },
+    {
+      "front": "（）年，（）发表，标志着马克思主义的公开问世。",
+      "back": "1848、《共产党宣言》"
+    },
+    {
+      "front": "马克思的两个伟大发现是（）和（）。",
+      "back": "唯物史观、剩余价值学说"
+    },
+    {
+      "front": "马克思主义的基本立场是（）、（）。",
+      "back": "以人民为中心、全心全意为人民谋幸福"
+    },
+    {
+      "front": "马克思主义的基本观点包括关于（）的观点、关于（）的观点、关于（）的观点等。",
+      "back": "世界统一于物质、事物矛盾运动规律、实践与认识辩证关系"
+    },
+    {
+      "front": "马克思主义的基本方法包括（）、（）、（）等。",
+      "back": "实事求是的方法、辩证分析的方法、社会基本矛盾分析的方法"
+    },
+    {
+      "front": "马克思主义中国化时代化的第一次历史性飞跃是（）。",
+      "back": "毛泽东思想"
+    },
+    {
+      "front": "当代中国马克思主义、21世纪马克思主义是（）。",
+      "back": "习近平新时代中国特色社会主义思想"
+    },
+    {
+      "front": "习近平新时代中国特色社会主义思想的立场观点方法集中体现为\"（）\"。",
+      "back": "六个必须坚持"
+    },
+    {
+      "front": "\"六个必须坚持\"包括（）、（）、（）、（）、（）、（）",
+      "back": "坚持人民至上、坚持自信自立、坚持守正创新、坚持问题导向、坚持系统观念、坚持胸怀天下"
+    },
+    {
+      "front": "马克思主义哲学、马克思主义政治经济学和（）是马克思主义的三个基本组成部分。",
+      "back": "科学社会主义"
+    },
+    {
+      "front": "德国古典哲学的代表人物是（）和（）。",
+      "back": "黑格尔、费尔巴哈"
+    },
+    {
+      "front": "英国古典政治经济学的代表人物是（）和（）。",
+      "back": "亚当·斯密、大卫·李嘉图"
+    },
+    {
+      "front": "英法空想社会主义的代表人物是（）、（）和（）。",
+      "back": "圣西门、傅立叶、欧文"
+    },
+    {
+      "front": "马克思主义的科学性体现在它以（）和（）为理论基础。",
+      "back": "辩证唯物主义、历史唯物主义"
+    }
+  ],
+  "唯物论": [
+    {
+      "front": "（）是世界的统一本质。",
+      "back": "物质"
+    },
+    {
+      "front": "物质的根本属性和存在方式是（）。",
+      "back": "运动"
+    },
+    {
+      "front": "（）是标志客观实在的哲学范畴。",
+      "back": "物质"
+    },
+    {
+      "front": "哲学的基本问题是（）和（）的关系问题。",
+      "back": "存在、思维"
+    },
+    {
+      "front": "哲学基本问题的第一方面是（）和（）谁为本原的问题。",
+      "back": "存在、思维"
+    },
+    {
+      "front": "对哲学基本问题第一方面的不同回答，形成了（）和（）两个派别。",
+      "back": "唯物主义、唯心主义"
+    },
+    {
+      "front": "对哲学基本问题第二方面的不同回答，形成了（）和（）。",
+      "back": "可知论、不可知论"
+    },
+    {
+      "front": "物质是不依赖于（），并能为人的意识所反映的客观实在。",
+      "back": "人的意识而存在"
+    },
+    {
+      "front": "意识的起源：意识是（）长期发展的产物，是（）的产物。",
+      "back": "物质世界、社会劳动"
+    },
+    {
+      "front": "意识的本质：意识是（）的机能和属性，是（）的主观映象。",
+      "back": "人脑、客观世界"
+    },
+    {
+      "front": "意识的能动作用主要表现在（）、（）、（）和（）。",
+      "back": "目的性、创造性、指导实践改造客观世界、调控人的行为和生理活动"
+    },
+    {
+      "front": "正确发挥主观能动性的前提是（）。",
+      "back": "尊重客观规律"
+    },
+    {
+      "front": "世界的物质统一性原理说明，世界是（）的，又是（）的。",
+      "back": "统一、多样"
+    },
+    {
+      "front": "（）是世界上一切事物的共性和本质特征。",
+      "back": "物质的客观实在性"
+    },
+    {
+      "front": "运动是物质的存在方式，（）是运动的承担者。",
+      "back": "物质"
+    }
+  ],
+  "辩证法": [
+    {
+      "front": "唯物辩证法的两大总特征是（）和（）。",
+      "back": "联系、发展"
+    },
+    {
+      "front": "唯物辩证法的三大规律是（）、（）和（）。",
+      "back": "对立统一规律、量变质变规律、否定之否定规律"
+    },
+    {
+      "front": "（）是唯物辩证法的实质和核心。",
+      "back": "对立统一规律"
+    },
+    {
+      "front": "矛盾的两个基本属性是（）和（）。",
+      "back": "同一性、斗争性"
+    },
+    {
+      "front": "矛盾的（）是指矛盾存在于一切事物中，存在于一切事物发展过程的始终。",
+      "back": "普遍性"
+    },
+    {
+      "front": "矛盾的（）是指具体事物的矛盾及每一矛盾的各个方面各有其特点。",
+      "back": "特殊性"
+    },
+    {
+      "front": "（）是事物发展的动力。",
+      "back": "矛盾"
+    },
+    {
+      "front": "质是一事物区别于其他事物的（）。",
+      "back": "内在规定性"
+    },
+    {
+      "front": "量是事物的（）、（）和（）等规定性。",
+      "back": "规模、程度、速度"
+    },
+    {
+      "front": "（）是区分事物的标志，（）是区分事物的数量界限。",
+      "back": "质、量"
+    },
+    {
+      "front": "量变是质变的（）。",
+      "back": "必要准备"
+    },
+    {
+      "front": "质变是量变的（）。",
+      "back": "必然结果"
+    },
+    {
+      "front": "唯物辩证法的否定观认为，否定是（）的否定。",
+      "back": "辩证"
+    },
+    {
+      "front": "辩证否定的实质是（），即新事物对旧事物既批判又继承。",
+      "back": "扬弃"
+    },
+    {
+      "front": "联系具有（）、（）、（）和（）。",
+      "back": "客观性、普遍性、多样性、条件性"
+    },
+    {
+      "front": "发展是前进的、上升的运动，其实质是（）和（）。",
+      "back": "新事物的产生、旧事物的灭亡"
+    },
+    {
+      "front": "新事物是指符合（）规律、具有强大生命力和远大前途的事物。",
+      "back": "事物发展"
+    },
+    {
+      "front": "对立统一规律揭示了事物发展的（）。",
+      "back": "动力和源泉"
+    },
+    {
+      "front": "量变质变规律揭示了事物发展的（）。",
+      "back": "状态和过程"
+    },
+    {
+      "front": "否定之否定规律揭示了事物发展的（）。",
+      "back": "方向和道路"
+    },
+    {
+      "front": "矛盾的同一性是指矛盾双方（）、（）。",
+      "back": "相互依存、相互贯通"
+    },
+    {
+      "front": "矛盾的斗争性是指矛盾双方（）、（）。",
+      "back": "相互排斥、相互分离"
+    },
+    {
+      "front": "矛盾的普遍性和特殊性的关系是关于事物矛盾问题的（）。",
+      "back": "精髓"
+    },
+    {
+      "front": "主要矛盾在事物发展过程中起（）作用。",
+      "back": "决定"
+    },
+    {
+      "front": "矛盾的主要方面决定事物的（）。",
+      "back": "性质"
+    },
+    {
+      "front": "两点论和重点论相统一的哲学依据是（）和（）辩证关系原理。",
+      "back": "主要矛盾和次要矛盾、矛盾的主要方面和次要方面"
+    },
+    {
+      "front": "唯物辩证法的五对范畴是（）、（）、（）、（）和（）。",
+      "back": "原因与结果、必然性与偶然性、可能性与现实性、现象与本质、内容与形式"
+    },
+    {
+      "front": "因果联系的特点是（）和（）。",
+      "back": "客观性、普遍性"
+    },
+    {
+      "front": "必然性与偶然性的关系是：必然性通过（）表现出来，偶然性背后隐藏着（）。",
+      "back": "偶然性、必然性"
+    },
+    {
+      "front": "现象是个别的、具体的，本质是（）、（）。",
+      "back": "一般的、共同的"
+    }
+  ],
+  "认识论": [
+    {
+      "front": "（）是人类能动地改造世界的客观物质性活动。",
+      "back": "实践"
+    },
+    {
+      "front": "实践的基本形式包括（）、（）和（）。",
+      "back": "物质生产实践、社会政治实践、科学文化实践"
+    },
+    {
+      "front": "（）是认识的来源。",
+      "back": "实践"
+    },
+    {
+      "front": "（）是检验真理的唯一标准。",
+      "back": "实践"
+    },
+    {
+      "front": "认识的两个阶段是（）和（）。",
+      "back": "感性认识、理性认识"
+    },
+    {
+      "front": "感性认识的形式包括（）、（）和（）。",
+      "back": "感觉、知觉、表象"
+    },
+    {
+      "front": "理性认识的形式包括（）、（）和（）。",
+      "back": "概念、判断、推理"
+    },
+    {
+      "front": "真理具有（）和（）。",
+      "back": "客观性、价值性"
+    },
+    {
+      "front": "真理的客观性是指真理的内容是（）。",
+      "back": "客观的"
+    },
+    {
+      "front": "真理的绝对性是指真理的（）。",
+      "back": "无条件性、无限性"
+    },
+    {
+      "front": "真理的相对性是指真理的（）。",
+      "back": "有条件性、有限性"
+    },
+    {
+      "front": "实践是检验真理的唯一标准，这是因为实践具有（）的特点。",
+      "back": "直接现实性"
+    },
+    {
+      "front": "价值具有（）、（）、（）和（）。",
+      "back": "客观性、主体性、社会历史性、多维性"
+    },
+    {
+      "front": "认识和实践的统一是（）和（）的统一。",
+      "back": "具体的、历史的"
+    },
+    {
+      "front": "马克思主义认识论是（）的反映论。",
+      "back": "能动"
+    },
+    {
+      "front": "实践是认识的来源，因为认识产生于（）的需要。",
+      "back": "实践"
+    },
+    {
+      "front": "感性认识和理性认识的统一的基础是（）。",
+      "back": "实践"
+    },
+    {
+      "front": "真理和谬误是（）的关系。",
+      "back": "对立统一"
+    },
+    {
+      "front": "实践是使物质转化为（）、使精神转化为（）的中介。",
+      "back": "精神、物质"
+    },
+    {
+      "front": "认识运动的辩证过程包括（）和（）两次飞跃。",
+      "back": "从实践到认识、从认识到实践"
+    }
+  ],
+  "唯物史观": [
+    {
+      "front": "（）是社会历史观的基本问题。",
+      "back": "社会存在与社会意识的关系问题"
+    },
+    {
+      "front": "社会存在包括（）、（）和（）。",
+      "back": "地理环境、人口因素、物质生产方式"
+    },
+    {
+      "front": "（）是社会发展的决定力量。",
+      "back": "物质生产方式"
+    },
+    {
+      "front": "两对基本矛盾是（）与（）、（）与（）的矛盾。",
+      "back": "生产力、生产关系、经济基础、上层建筑"
+    },
+    {
+      "front": "（）是历史的创造者。",
+      "back": "人民群众"
+    },
+    {
+      "front": "生产力包括（）、（）和（）。",
+      "back": "劳动者、劳动资料、劳动对象"
+    },
+    {
+      "front": "生产资料所有制关系是（）的核心。",
+      "back": "生产关系"
+    },
+    {
+      "front": "经济基础是（）。",
+      "back": "由一定发展阶段的生产力所决定的生产关系的总和"
+    },
+    {
+      "front": "上层建筑包括（）、（）和（）。",
+      "back": "政治上层建筑、观念上层建筑、国家政权"
+    },
+    {
+      "front": "国家的本质是（）。",
+      "back": "阶级统治的工具"
+    },
+    {
+      "front": "社会形态是（）、（）和（）的统一。",
+      "back": "经济基础、上层建筑、社会意识形态"
+    },
+    {
+      "front": "社会基本矛盾是社会发展的（）。",
+      "back": "根本动力"
+    },
+    {
+      "front": "阶级斗争是阶级社会发展的（）。",
+      "back": "直接动力"
+    },
+    {
+      "front": "革命是历史的（）。",
+      "back": "火车头"
+    },
+    {
+      "front": "改革是（）。",
+      "back": "社会制度的自我完善和发展"
+    },
+    {
+      "front": "人民群众是历史的创造者，这是（）的观点。",
+      "back": "唯物史观"
+    },
+    {
+      "front": "杰出人物对历史发展起（）作用。",
+      "back": "促进或阻碍的"
+    },
+    {
+      "front": "社会存在决定社会意识，社会意识对社会存在具有（）。",
+      "back": "反作用"
+    },
+    {
+      "front": "生产力决定生产关系，生产关系对生产力具有（）。",
+      "back": "反作用"
+    },
+    {
+      "front": "经济基础决定上层建筑，上层建筑对经济基础具有（）。",
+      "back": "反作用"
+    },
+    {
+      "front": "科学技术是（）。",
+      "back": "第一生产力"
+    },
+    {
+      "front": "人民群众是物质财富的（）、精神财富的（）、社会变革的（）。",
+      "back": "创造者、创造者、决定力量"
+    },
+    {
+      "front": "历史人物对历史发展的作用表现为（）。",
+      "back": "加速或延缓"
+    },
+    {
+      "front": "社会历史发展的总趋势是（）、（）。",
+      "back": "前进的、上升的"
+    },
+    {
+      "front": "人的本质是一切（）的总和。",
+      "back": "社会关系"
+    }
+  ]
+};
+
+const chapterConfig = [
+  {
+    "id": "导论",
+    "name": "导论"
+  },
+  {
+    "id": "唯物论",
+    "name": "唯物论"
+  },
+  {
+    "id": "辩证法",
+    "name": "辩证法"
+  },
+  {
+    "id": "认识论",
+    "name": "认识论"
+  },
+  {
+    "id": "唯物史观",
+    "name": "唯物史观"
+  }
+];
+
+</script>
+    <script>
+// 马克思主义基本原理 背诵模式数据
+// 共 110 条
+
+const reciteData = {
+  "导论": [
+    "1. （）是我们立党立国、兴党兴国的根本指导思想。 → 马克思主义",
+    "2. 马克思主义的三个基本组成部分是（）、（）和（）。 → 马克思主义哲学、马克思主义政治经济学、科学社会主义",
+    "3. 马克思主义创立的直接理论来源是（）、（）和（）。 → 德国古典哲学、英国古典政治经济学、英法空想社会主义",
+    "4. （）和（）是马克思主义创立者。 → 马克思、恩格斯",
+    "5. 马克思主义的鲜明特征包括（）、（）、（）、（）和（）。 → 科学性、革命性、实践性、人民性、发展性",
+    "6. 马克思主义产生于（）世纪（）年代。 → 19、40",
+    "7. （）年，（）发表，标志着马克思主义的公开问世。 → 1848、《共产党宣言》",
+    "8. 马克思的两个伟大发现是（）和（）。 → 唯物史观、剩余价值学说",
+    "9. 马克思主义的基本立场是（）、（）。 → 以人民为中心、全心全意为人民谋幸福",
+    "10. 马克思主义的基本观点包括关于（）的观点、关于（）的观点、关于（）的观点等。 → 世界统一于物质、事物矛盾运动规律、实践与认识辩证关系",
+    "11. 马克思主义的基本方法包括（）、（）、（）等。 → 实事求是的方法、辩证分析的方法、社会基本矛盾分析的方法",
+    "12. 马克思主义中国化时代化的第一次历史性飞跃是（）。 → 毛泽东思想",
+    "13. 当代中国马克思主义、21世纪马克思主义是（）。 → 习近平新时代中国特色社会主义思想",
+    "14. 习近平新时代中国特色社会主义思想的立场观点方法集中体现为\"（）\"。 → 六个必须坚持",
+    "15. \"六个必须坚持\"包括（）、（）、（）、（）、（）、（） → 坚持人民至上、坚持自信自立、坚持守正创新、坚持问题导向、坚持系统观念、坚持胸怀天下",
+    "16. 马克思主义哲学、马克思主义政治经济学和（）是马克思主义的三个基本组成部分。 → 科学社会主义",
+    "17. 德国古典哲学的代表人物是（）和（）。 → 黑格尔、费尔巴哈",
+    "18. 英国古典政治经济学的代表人物是（）和（）。 → 亚当·斯密、大卫·李嘉图",
+    "19. 英法空想社会主义的代表人物是（）、（）和（）。 → 圣西门、傅立叶、欧文",
+    "20. 马克思主义的科学性体现在它以（）和（）为理论基础。 → 辩证唯物主义、历史唯物主义"
+  ],
+  "唯物论": [
+    "1. （）是世界的统一本质。 → 物质",
+    "2. 物质的根本属性和存在方式是（）。 → 运动",
+    "3. （）是标志客观实在的哲学范畴。 → 物质",
+    "4. 哲学的基本问题是（）和（）的关系问题。 → 存在、思维",
+    "5. 哲学基本问题的第一方面是（）和（）谁为本原的问题。 → 存在、思维",
+    "6. 对哲学基本问题第一方面的不同回答，形成了（）和（）两个派别。 → 唯物主义、唯心主义",
+    "7. 对哲学基本问题第二方面的不同回答，形成了（）和（）。 → 可知论、不可知论",
+    "8. 物质是不依赖于（），并能为人的意识所反映的客观实在。 → 人的意识而存在",
+    "9. 意识的起源：意识是（）长期发展的产物，是（）的产物。 → 物质世界、社会劳动",
+    "10. 意识的本质：意识是（）的机能和属性，是（）的主观映象。 → 人脑、客观世界",
+    "11. 意识的能动作用主要表现在（）、（）、（）和（）。 → 目的性、创造性、指导实践改造客观世界、调控人的行为和生理活动",
+    "12. 正确发挥主观能动性的前提是（）。 → 尊重客观规律",
+    "13. 世界的物质统一性原理说明，世界是（）的，又是（）的。 → 统一、多样",
+    "14. （）是世界上一切事物的共性和本质特征。 → 物质的客观实在性",
+    "15. 运动是物质的存在方式，（）是运动的承担者。 → 物质"
+  ],
+  "辩证法": [
+    "1. 唯物辩证法的两大总特征是（）和（）。 → 联系、发展",
+    "2. 唯物辩证法的三大规律是（）、（）和（）。 → 对立统一规律、量变质变规律、否定之否定规律",
+    "3. （）是唯物辩证法的实质和核心。 → 对立统一规律",
+    "4. 矛盾的两个基本属性是（）和（）。 → 同一性、斗争性",
+    "5. 矛盾的（）是指矛盾存在于一切事物中，存在于一切事物发展过程的始终。 → 普遍性",
+    "6. 矛盾的（）是指具体事物的矛盾及每一矛盾的各个方面各有其特点。 → 特殊性",
+    "7. （）是事物发展的动力。 → 矛盾",
+    "8. 质是一事物区别于其他事物的（）。 → 内在规定性",
+    "9. 量是事物的（）、（）和（）等规定性。 → 规模、程度、速度",
+    "10. （）是区分事物的标志，（）是区分事物的数量界限。 → 质、量",
+    "11. 量变是质变的（）。 → 必要准备",
+    "12. 质变是量变的（）。 → 必然结果",
+    "13. 唯物辩证法的否定观认为，否定是（）的否定。 → 辩证",
+    "14. 辩证否定的实质是（），即新事物对旧事物既批判又继承。 → 扬弃",
+    "15. 联系具有（）、（）、（）和（）。 → 客观性、普遍性、多样性、条件性",
+    "16. 发展是前进的、上升的运动，其实质是（）和（）。 → 新事物的产生、旧事物的灭亡",
+    "17. 新事物是指符合（）规律、具有强大生命力和远大前途的事物。 → 事物发展",
+    "18. 对立统一规律揭示了事物发展的（）。 → 动力和源泉",
+    "19. 量变质变规律揭示了事物发展的（）。 → 状态和过程",
+    "20. 否定之否定规律揭示了事物发展的（）。 → 方向和道路",
+    "21. 矛盾的同一性是指矛盾双方（）、（）。 → 相互依存、相互贯通",
+    "22. 矛盾的斗争性是指矛盾双方（）、（）。 → 相互排斥、相互分离",
+    "23. 矛盾的普遍性和特殊性的关系是关于事物矛盾问题的（）。 → 精髓",
+    "24. 主要矛盾在事物发展过程中起（）作用。 → 决定",
+    "25. 矛盾的主要方面决定事物的（）。 → 性质",
+    "26. 两点论和重点论相统一的哲学依据是（）和（）辩证关系原理。 → 主要矛盾和次要矛盾、矛盾的主要方面和次要方面",
+    "27. 唯物辩证法的五对范畴是（）、（）、（）、（）和（）。 → 原因与结果、必然性与偶然性、可能性与现实性、现象与本质、内容与形式",
+    "28. 因果联系的特点是（）和（）。 → 客观性、普遍性",
+    "29. 必然性与偶然性的关系是：必然性通过（）表现出来，偶然性背后隐藏着（）。 → 偶然性、必然性",
+    "30. 现象是个别的、具体的，本质是（）、（）。 → 一般的、共同的"
+  ],
+  "认识论": [
+    "1. （）是人类能动地改造世界的客观物质性活动。 → 实践",
+    "2. 实践的基本形式包括（）、（）和（）。 → 物质生产实践、社会政治实践、科学文化实践",
+    "3. （）是认识的来源。 → 实践",
+    "4. （）是检验真理的唯一标准。 → 实践",
+    "5. 认识的两个阶段是（）和（）。 → 感性认识、理性认识",
+    "6. 感性认识的形式包括（）、（）和（）。 → 感觉、知觉、表象",
+    "7. 理性认识的形式包括（）、（）和（）。 → 概念、判断、推理",
+    "8. 真理具有（）和（）。 → 客观性、价值性",
+    "9. 真理的客观性是指真理的内容是（）。 → 客观的",
+    "10. 真理的绝对性是指真理的（）。 → 无条件性、无限性",
+    "11. 真理的相对性是指真理的（）。 → 有条件性、有限性",
+    "12. 实践是检验真理的唯一标准，这是因为实践具有（）的特点。 → 直接现实性",
+    "13. 价值具有（）、（）、（）和（）。 → 客观性、主体性、社会历史性、多维性",
+    "14. 认识和实践的统一是（）和（）的统一。 → 具体的、历史的",
+    "15. 马克思主义认识论是（）的反映论。 → 能动",
+    "16. 实践是认识的来源，因为认识产生于（）的需要。 → 实践",
+    "17. 感性认识和理性认识的统一的基础是（）。 → 实践",
+    "18. 真理和谬误是（）的关系。 → 对立统一",
+    "19. 实践是使物质转化为（）、使精神转化为（）的中介。 → 精神、物质",
+    "20. 认识运动的辩证过程包括（）和（）两次飞跃。 → 从实践到认识、从认识到实践"
+  ],
+  "唯物史观": [
+    "1. （）是社会历史观的基本问题。 → 社会存在与社会意识的关系问题",
+    "2. 社会存在包括（）、（）和（）。 → 地理环境、人口因素、物质生产方式",
+    "3. （）是社会发展的决定力量。 → 物质生产方式",
+    "4. 两对基本矛盾是（）与（）、（）与（）的矛盾。 → 生产力、生产关系、经济基础、上层建筑",
+    "5. （）是历史的创造者。 → 人民群众",
+    "6. 生产力包括（）、（）和（）。 → 劳动者、劳动资料、劳动对象",
+    "7. 生产资料所有制关系是（）的核心。 → 生产关系",
+    "8. 经济基础是（）。 → 由一定发展阶段的生产力所决定的生产关系的总和",
+    "9. 上层建筑包括（）、（）和（）。 → 政治上层建筑、观念上层建筑、国家政权",
+    "10. 国家的本质是（）。 → 阶级统治的工具",
+    "11. 社会形态是（）、（）和（）的统一。 → 经济基础、上层建筑、社会意识形态",
+    "12. 社会基本矛盾是社会发展的（）。 → 根本动力",
+    "13. 阶级斗争是阶级社会发展的（）。 → 直接动力",
+    "14. 革命是历史的（）。 → 火车头",
+    "15. 改革是（）。 → 社会制度的自我完善和发展",
+    "16. 人民群众是历史的创造者，这是（）的观点。 → 唯物史观",
+    "17. 杰出人物对历史发展起（）作用。 → 促进或阻碍的",
+    "18. 社会存在决定社会意识，社会意识对社会存在具有（）。 → 反作用",
+    "19. 生产力决定生产关系，生产关系对生产力具有（）。 → 反作用",
+    "20. 经济基础决定上层建筑，上层建筑对经济基础具有（）。 → 反作用",
+    "21. 科学技术是（）。 → 第一生产力",
+    "22. 人民群众是物质财富的（）、精神财富的（）、社会变革的（）。 → 创造者、创造者、决定力量",
+    "23. 历史人物对历史发展的作用表现为（）。 → 加速或延缓",
+    "24. 社会历史发展的总趋势是（）、（）。 → 前进的、上升的",
+    "25. 人的本质是一切（）的总和。 → 社会关系"
+  ]
+};
+
+</script>
+    <script>
+        // ============ 主题系统 ============
+        const THEMES = {
+            dark:  { name: '深色科技', icon: '🌙' },
+            oled:  { name: '纯黑 OLED', icon: '⚫' },
+            paper: { name: '纸张护眼', icon: '📄' },
+        };
+
+        let themeLongPressTimer = null;
+        const LONG_PRESS_DELAY = 600; // 毫秒
+
+        function handleTitleTouchStart(e) {
+            themeLongPressTimer = setTimeout(() => {
+                openThemePicker();
+                if (navigator.vibrate) navigator.vibrate(20);
+            }, LONG_PRESS_DELAY);
+        }
+
+        function handleTitleTouchEnd(e) {
+            clearTimeout(themeLongPressTimer);
+        }
+
+        function handleTitleMouseDown(e) {
+            if (e.button !== 0) return; // 只响应左键
+            themeLongPressTimer = setTimeout(() => {
+                openThemePicker();
+            }, LONG_PRESS_DELAY);
+        }
+
+        function handleTitleMouseUp(e) {
+            clearTimeout(themeLongPressTimer);
+        }
+
+        function openThemePicker() {
+            const overlay = document.getElementById('themePickerOverlay');
+            overlay.classList.add('active');
+            // 标记当前主题
+            document.querySelectorAll('.theme-option').forEach(opt => {
+                opt.classList.toggle('active', opt.dataset.theme === document.documentElement.dataset.theme);
+            });
+        }
+
+        function closeThemePicker(event) {
+            if (event && event.target !== document.getElementById('themePickerOverlay')) return;
+            document.getElementById('themePickerOverlay').classList.remove('active');
+        }
+
+        function selectTheme(themeName) {
+            applyTheme(themeName);
+            closeThemePicker();
+        }
+
+        function applyTheme(themeName) {
+            document.documentElement.dataset.theme = themeName;
+            localStorage.setItem('flashcard-theme', themeName);
+            // 更新选择器中的 active 状态
+            document.querySelectorAll('.theme-option').forEach(opt => {
+                opt.classList.toggle('active', opt.dataset.theme === themeName);
+            });
+        }
+
+        function loadTheme() {
+            const saved = localStorage.getItem('flashcard-theme');
+            if (saved && THEMES[saved]) {
+                document.documentElement.dataset.theme = saved;
+            }
+        }
+
+        // ============ 全局变量 ============
+        let currentMode = '';
+        let allCards = [];
+        let currentCardIndex = 0;
+        let currentIndex = 0;
+        let currentReciteChapter = '';
+        let wrongList = [];
+        let masteredList = [];
+        let randomCards = [];
+
+        // 触摸手势变量
+        let touchStartX = 0;
+        let touchEndX = 0;
+        let justSwiped = false;
+        const swipeThreshold = 50;
+
+        // ============ 返回模式选择 ============
+        function backToMenu() {
+            currentMode = '';
+            document.getElementById('modeSelector').style.display = 'flex';
+            document.getElementById('backBtn').style.display = 'none';
+            document.getElementById('cardContainer').style.display = 'none';
+            document.getElementById('reciteContainer').style.display = 'none';
+            document.getElementById('wrongContainer').style.display = 'none';
+            document.getElementById('statsContainer').style.display = 'block';
+        }
+
+        // ============ 初始化 ============
+        window.onload = function() {
+            loadTheme();
+            loadAllCards();
+            loadWrongList();
+            loadMasteredList();
+            updateStats();
+            updateVisitCount();
+            initSwipeGestures();
+            updateWrongBadge();
+        };
+
+        // ============ 更新错题角标 ============
+        function updateWrongBadge() {
+            const badge = document.getElementById('wrongBadge');
+            if (badge) {
+                badge.textContent = wrongList.length;
+                badge.style.display = wrongList.length > 0 ? 'flex' : 'none';
+            }
+        }
+
+        // ============ 初始化滑动手势（已保留但仅作为备选，主要靠点击翻转） ============
+        function initSwipeGestures() {
+            const cardEl = document.getElementById('card');
+
+            cardEl.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            cardEl.addEventListener('touchend', function(e) {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, { passive: true });
+        }
+
+        function handleSwipe() {
+            const diff = touchStartX - touchEndX;
+            if (currentMode !== 'card' && currentMode !== 'random') return;
+            if (Math.abs(diff) < swipeThreshold) return;
+            justSwiped = true;
+            setTimeout(() => { justSwiped = false; }, 500);
+
+            if (diff > 0) {
+                nextCard();
+            } else {
+                prevCard();
+            }
+        }
+
+        // ============ 加载所有卡片 ============
+        function loadAllCards() {
+            allCards = [];
+            if (typeof cardData !== 'undefined') {
+                Object.keys(cardData).forEach(topicId => {
+                    if (cardData[topicId] && Array.isArray(cardData[topicId])) {
+                        cardData[topicId].forEach((card, index) => {
+                            allCards.push({
+                                topicId: topicId,
+                                cardIndex: index,
+                                front: card.front,
+                                back: card.back,
+                                keyword: card.keyword || '',
+                                confuse: card.confuse || '',
+                                compare: card.compare || '',
+                                memory: card.memory || '',
+                                source: extractSource(card.front)
+                            });
+                        });
+                    }
+                });
+            }
+        }
+
+        function extractSource(frontText) {
+            const match = frontText.match(/^【(.+?)】/);
+            if (match) return match[1];
+            const match2 = frontText.match(/^\[(.+?)\]/);
+            if (match2) return match2[1];
+            return '';
+        }
+
+        // ============ 开始卡片模式 ============
+        function startCardMode() {
+            currentMode = 'card';
+            document.getElementById('modeSelector').style.display = 'none';
+            document.getElementById('backBtn').style.display = 'block';
+            document.getElementById('cardContainer').style.display = 'block';
+            document.getElementById('reciteContainer').style.display = 'none';
+            document.getElementById('wrongContainer').style.display = 'none';
+            document.getElementById('statsContainer').style.display = 'none';
+            
+            currentCardIndex = 0;
+            currentIndex = 0;
+            document.getElementById('card').classList.remove('flipped');
+            showCard();
+        }
+
+        // ============ 显示卡片 ============
+        function showCard() {
+            if (allCards.length === 0) {
+                document.getElementById('cardFrontContent').textContent = '暂无卡片数据\n\n请上传卡片内容';
+                document.getElementById('backAnswerText').textContent = '等待数据导入...';
+                updateProgress(0);
+                return;
+            }
+
+            const card = allCards[currentCardIndex];
+            document.getElementById('cardFrontContent').textContent = card.front;
+            document.getElementById('backAnswerText').textContent = card.back || '';
+            updateProgress(allCards.length);
+        }
+
+        // ============ 翻转卡片 ============
+        function flipCard() {
+            if (justSwiped) return;
+            const card = document.getElementById('card');
+            card.classList.toggle('flipped');
+        }
+
+        // ============ 上一张卡片 ============
+        function prevCard() {
+            const cards = currentMode === 'random' ? randomCards : allCards;
+            if (cards.length === 0) return;
+            const cardEl = document.getElementById('card');
+            cardEl.classList.add('slide-out-left');
+            setTimeout(() => {
+                currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+                if (currentMode !== 'random') currentCardIndex = currentIndex;
+                cardEl.classList.remove('flipped', 'slide-out-left', 'slide-out-right');
+                void cardEl.offsetWidth;
+                cardEl.classList.add('slide-in-right');
+                if (currentMode === 'random') showRandomCard(); else showCard();
+                setTimeout(() => {
+                    cardEl.classList.remove('slide-in-right');
+                }, 400);
+            }, 400);
+        }
+
+        // ============ 下一张卡片 ============
+        function nextCard() {
+            const cards = currentMode === 'random' ? randomCards : allCards;
+            if (cards.length === 0) return;
+            const cardEl = document.getElementById('card');
+            cardEl.classList.add('slide-out-right');
+            setTimeout(() => {
+                currentIndex = (currentIndex + 1) % cards.length;
+                if (currentMode !== 'random') currentCardIndex = currentIndex;
+                cardEl.classList.remove('flipped', 'slide-out-left', 'slide-out-right');
+                void cardEl.offsetWidth;
+                cardEl.classList.add('slide-in-left');
+                if (currentMode === 'random') showRandomCard(); else showCard();
+                setTimeout(() => {
+                    cardEl.classList.remove('slide-in-left');
+                }, 400);
+            }, 400);
+        }
+
+        // ============ 标记为错题 ============
+        function markWrong() {
+            const cards = currentMode === 'random' ? randomCards : allCards;
+            if (cards.length === 0) return;
+            const card = cards[currentIndex];
+            const wrongKey = `${card.topicId}_${card.cardIndex !== undefined ? card.cardIndex : card.index}`;
+            if (!wrongList.includes(wrongKey)) {
+                wrongList.push(wrongKey);
+                saveWrongList();
+                updateStats();
+                updateWrongBadge();
+                showToast('已添加到错题本！');
+            } else {
+                showToast('这道题已经在错题本中了！');
+            }
+        }
+
+        // ============ 标记为掌握 ============
+        function markMastered() {
+            const cards = currentMode === 'random' ? randomCards : allCards;
+            if (cards.length === 0) return;
+            const card = cards[currentIndex];
+            const masteredKey = `${card.topicId}_${card.cardIndex !== undefined ? card.cardIndex : card.index}`;
+            if (!masteredList.includes(masteredKey)) {
+                masteredList.push(masteredKey);
+                saveMasteredList();
+                updateStats();
+                showToast('已标记为掌握！');
+            } else {
+                showToast('这道题已经标记为掌握了！');
+            }
+        }
+
+        // ============ Toast 提示 ============
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.textContent = message;
+            toast.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: rgba(0,0,0,0.8);
+                color: #fff;
+                padding: 12px 24px;
+                border-radius: 12px;
+                font-size: 14px;
+                z-index: 1000;
+                backdrop-filter: blur(10px);
+                animation: toastFade 2s ease forwards;
+            `;
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes toastFade {
+                    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+                    10% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+                    90% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+                    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+                }
+            `;
+            document.head.appendChild(style);
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.remove();
+                style.remove();
+            }, 2000);
+        }
+
+        // ============ 开始背诵模式 ============
+        function startReciteMode() {
+            currentMode = 'recite';
+            currentReciteChapter = '';
+            document.getElementById('modeSelector').style.display = 'none';
+            document.getElementById('backBtn').style.display = 'block';
+            document.getElementById('cardContainer').style.display = 'none';
+            document.getElementById('reciteContainer').style.display = 'block';
+            document.getElementById('wrongContainer').style.display = 'none';
+            document.getElementById('statsContainer').style.display = 'none';
+            showReciteChapterList();
+        }
+
+        // ============ 显示背诵章节列表 ============
+        function showReciteChapterList() {
+            const selectorEl = document.getElementById('reciteChapterSelector');
+            const contentEl = document.getElementById('reciteContent');
+            const controlsEl = document.getElementById('reciteControls');
+
+            // 显示章节选择，隐藏内容
+            selectorEl.style.display = 'block';
+            contentEl.style.display = 'none';
+            controlsEl.style.display = 'none';
+
+            selectorEl.innerHTML = '';
+
+            if (typeof reciteData !== 'undefined') {
+                const chapters = Object.keys(reciteData);
+                if (chapters.length === 0) {
+                    selectorEl.innerHTML = '<p>暂无背诵内容</p>';
+                    return;
+                }
+
+                // 创建章节按钮
+                const chapterGrid = document.createElement('div');
+                chapterGrid.className = 'chapter-grid';
+
+                chapters.forEach(chapterKey => {
+                    if (reciteData[chapterKey] && reciteData[chapterKey].length > 0) {
+                        const chapterBtn = document.createElement('button');
+                        chapterBtn.className = 'chapter-btn';
+                        chapterBtn.textContent = getChapterName(chapterKey);
+                        chapterBtn.onclick = () => showReciteChapter(chapterKey);
+                        chapterGrid.appendChild(chapterBtn);
+                    }
+                });
+
+                selectorEl.appendChild(chapterGrid);
+            } else {
+                selectorEl.innerHTML = '<p>请先创建 recite.js 文件并定义 reciteData 变量</p>';
+            }
+        }
+
+        // ============ 显示指定章节的背诵内容 ============
+        function showReciteChapter(chapterKey) {
+            const selectorEl = document.getElementById('reciteChapterSelector');
+            const contentEl = document.getElementById('reciteContent');
+            const controlsEl = document.getElementById('reciteControls');
+
+            // 隐藏章节选择，显示内容
+            selectorEl.style.display = 'none';
+            contentEl.style.display = 'block';
+            controlsEl.style.display = 'flex';
+
+            currentReciteChapter = chapterKey;
+            contentEl.innerHTML = '';
+
+            if (reciteData[chapterKey]) {
+                const chapterDiv = document.createElement('div');
+                chapterDiv.innerHTML = `<h3>${getChapterName(chapterKey)}</h3>`;
+
+                reciteData[chapterKey].forEach(item => {
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'recite-item';
+                    itemDiv.textContent = item;
+                    chapterDiv.appendChild(itemDiv);
+                });
+
+                contentEl.appendChild(chapterDiv);
+            }
+        }
+
+        // ============ 返回背诵章节列表 ============
+        function backToReciteChapters() {
+            showReciteChapterList();
+        }
+
+        // ============ 开始错题回顾 ============
+        function startWrongMode() {
+            currentMode = 'wrong';
+            document.getElementById('modeSelector').style.display = 'none';
+            document.getElementById('backBtn').style.display = 'block';
+            document.getElementById('cardContainer').style.display = 'none';
+            document.getElementById('reciteContainer').style.display = 'none';
+            document.getElementById('wrongContainer').style.display = 'block';
+            document.getElementById('statsContainer').style.display = 'none';
+            showWrongList();
+        }
+
+        // ============ 开始随机模式 ============
+        function startRandomMode() {
+            currentMode = 'random';
+            currentIndex = 0;
+
+            // 收集所有卡片并完全打乱
+            randomCards = [];
+            const topics = Object.keys(cardData);
+            topics.forEach(topicId => {
+                if (cardData[topicId]) {
+                    cardData[topicId].forEach((card, index) => {
+                        randomCards.push({ topicId, index, front: card.front, back: card.back });
+                    });
+                }
+            });
+            // Fisher-Yates 洗牌算法
+            for (let i = randomCards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [randomCards[i], randomCards[j]] = [randomCards[j], randomCards[i]];
+            }
+
+            if (randomCards.length === 0) {
+                showToast('暂无卡片数据');
+                return;
+            }
+
+            document.getElementById('modeSelector').style.display = 'none';
+            document.getElementById('backBtn').style.display = 'block';
+            document.getElementById('cardContainer').style.display = 'block';
+            document.getElementById('reciteContainer').style.display = 'none';
+            document.getElementById('wrongContainer').style.display = 'none';
+            document.getElementById('statsContainer').style.display = 'none';
+
+            showRandomCard();
+        }
+
+        // ============ 显示随机模式当前卡片 ============
+        function showRandomCard() {
+            const card = document.getElementById('card');
+            card.classList.remove('flipped');
+
+            if (currentIndex >= randomCards.length) {
+                showToast('🎉 已完成全部随机题目！');
+                setTimeout(() => backToMenu(), 1500);
+                return;
+            }
+
+            const item = randomCards[currentIndex];
+            document.getElementById('cardFrontContent').innerHTML = item.front;
+            document.getElementById('backAnswerText').innerHTML = item.back;
+            document.getElementById('analysisKeyword').querySelector('.item-content').innerHTML = '';
+            document.getElementById('analysisConfuse').querySelector('.item-content').innerHTML = '';
+
+            updateProgress(randomCards.length);
+        }
+
+        // ============ 显示错题列表 ============
+        function showWrongList() {
+            const listEl = document.getElementById('wrongList');
+            listEl.innerHTML = '';
+            if (wrongList.length === 0) {
+                listEl.innerHTML = '<p>错题本为空！继续保持！💪</p>';
+                return;
+            }
+            wrongList.forEach((wrongKey, index) => {
+                const [topicId, cardIndex] = wrongKey.split('_');
+                const card = cardData[topicId][parseInt(cardIndex)];
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'wrong-item';
+                itemDiv.innerHTML = `
+                    <h4>${getChapterName(topicId)} - 第${parseInt(cardIndex) + 1}题</h4>
+                    <p><strong>问题：</strong>${card.front}</p>
+                    <p><strong>答案：</strong>${card.back}</p>
+                    <button onclick="removeFromWrongList(${index})">移除</button>
+                `;
+                listEl.appendChild(itemDiv);
+            });
+        }
+
+        function removeFromWrongList(index) {
+            wrongList.splice(index, 1);
+            saveWrongList();
+            showWrongList();
+            updateStats();
+            updateWrongBadge();
+        }
+
+        function clearWrongList() {
+            if (confirm('确定要清空错题本吗？')) {
+                wrongList = [];
+                saveWrongList();
+                showWrongList();
+                updateStats();
+                updateWrongBadge();
+            }
+        }
+
+        function exportWrongList() {
+            let content = '# 错题本\n\n';
+            wrongList.forEach(wrongKey => {
+                const [topicId, cardIndex] = wrongKey.split('_');
+                const card = cardData[topicId][parseInt(cardIndex)];
+                content += `## ${getChapterName(topicId)}\n`;
+                content += `**问题：** ${card.front}\n\n`;
+                content += `**答案：** ${card.back}\n\n`;
+                content += '---\n\n';
+            });
+            const blob = new Blob([content], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '错题本.md';
+            a.click();
+        }
+
+        // ============ 更新进度 ============
+        function updateProgress(total) {
+            const idx = currentMode === 'random' ? currentIndex : currentCardIndex;
+            const text = `${idx + 1} / ${total}`;
+            document.getElementById('progressText').textContent = text;
+            const percentage = ((idx + 1) / total) * 100;
+            document.getElementById('progressFill').style.width = percentage + '%';
+        }
+
+        // ============ 更新统计 ============
+        function updateStats() {
+            let total = 0;
+            if (typeof cardData !== 'undefined') {
+                Object.values(cardData).forEach(cards => {
+                    total += cards.length;
+                });
+            }
+            document.getElementById('totalCards').textContent = total;
+            document.getElementById('masteredCards').textContent = masteredList.length;
+            document.getElementById('wrongCards').textContent = wrongList.length;
+            const answered = masteredList.length + wrongList.length;
+            const accuracy = answered > 0 ? Math.round((masteredList.length / answered) * 100) : 0;
+            document.getElementById('accuracy').textContent = accuracy + '%';
+        }
+
+        // ============ 获取章节名称 ============
+        function getChapterName(chapterId) {
+            if (typeof chapterConfig !== 'undefined') {
+                const chapter = chapterConfig.find(c => c.id === chapterId);
+                return chapter ? chapter.name : chapterId;
+            }
+            return chapterId;
+        }
+
+        // ============ 更新访问量 ============
+        function updateVisitCount() {
+            let visitCount = localStorage.getItem('visitCount');
+            if (!visitCount) visitCount = 0;
+            visitCount = parseInt(visitCount) + 1;
+            localStorage.setItem('visitCount', visitCount);
+            document.getElementById('visitCount').textContent = visitCount;
+        }
+
+        // ============ 本地存储 ============
+        function saveWrongList() {
+            localStorage.setItem('wrongList', JSON.stringify(wrongList));
+        }
+
+        function loadWrongList() {
+            const saved = localStorage.getItem('wrongList');
+            if (saved) wrongList = JSON.parse(saved);
+        }
+
+        function saveMasteredList() {
+            localStorage.setItem('masteredList', JSON.stringify(masteredList));
+        }
+
+        function loadMasteredList() {
+            const saved = localStorage.getItem('masteredList');
+            if (saved) masteredList = JSON.parse(saved);
+        }
+
+        // ============ 点击涟漪效果 ============
+        function createRipple(event, element) {
+            const ripple = document.createElement('span');
+            const rect = element.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = (event.clientX || event.touches?.[0]?.clientX || rect.left + rect.width / 2) - rect.left - size / 2;
+            const y = (event.clientY || event.touches?.[0]?.clientY || rect.top + rect.height / 2) - rect.top - size / 2;
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.classList.add('ripple');
+            element.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        }
+
+        // ============ 粒子背景系统 ============
+        (function() {
+            var canvas = document.getElementById('particleCanvas');
+            if (!canvas) return;
+            var ctx = canvas.getContext('2d');
+            var W, H;
+            var particles = [];
+            var PARTICLE_COUNT = 30;
+            var colors = ['#6366f1', '#818cf8', '#a78bfa', '#c4b5fd'];
+
+            function hexToRgba(hex, alpha) {
+                var r = parseInt(hex.slice(1, 3), 16);
+                var g = parseInt(hex.slice(3, 5), 16);
+                var b = parseInt(hex.slice(5, 7), 16);
+                return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha.toFixed(3) + ')';
+            }
+
+            function resize() {
+                W = canvas.width = window.innerWidth;
+                H = canvas.height = window.innerHeight;
+            }
+
+            function Particle() {
+                this.x = Math.random() * W;
+                this.y = H + Math.random() * 200;
+                this.speed = 0.3 + Math.random() * 0.8;
+                this.length = 20 + Math.random() * 60;
+                this.width = 0.5 + Math.random() * 0.8;
+                this.opacity = 0.05 + Math.random() * 0.15;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.headSize = 1 + Math.random() * 1.5;
+                this.headOpacity = this.opacity * (2 + Math.random() * 1.5);
+            }
+
+            Particle.prototype.update = function() {
+                this.y -= this.speed;
+                if (this.y < -this.length - 30) {
+                    this.y = H + Math.random() * 100;
+                    this.x = Math.random() * W;
+                    this.speed = 0.3 + Math.random() * 0.8;
+                    this.length = 20 + Math.random() * 60;
+                    this.width = 0.5 + Math.random() * 0.8;
+                    this.opacity = 0.05 + Math.random() * 0.15;
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.headSize = 1 + Math.random() * 1.5;
+                    this.headOpacity = this.opacity * (2 + Math.random() * 1.5);
+                }
+            };
+
+            Particle.prototype.draw = function() {
+                var topY = this.y;
+                var bottomY = this.y + this.length;
+                var grad = ctx.createLinearGradient(this.x, bottomY, this.x, topY);
+                grad.addColorStop(0, hexToRgba('#6366f1', 0));
+                grad.addColorStop(0.6, hexToRgba(this.color, this.opacity * 0.5));
+                grad.addColorStop(1, hexToRgba(this.color, this.opacity));
+                ctx.beginPath();
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = this.width;
+                ctx.lineCap = 'round';
+                ctx.moveTo(this.x, bottomY);
+                ctx.lineTo(this.x, topY);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(this.x, topY, this.headSize, 0, Math.PI * 2);
+                ctx.fillStyle = hexToRgba('#ffffff', Math.min(this.headOpacity, 0.5));
+                ctx.fill();
+            };
+
+            function init() {
+                resize();
+                particles = [];
+                for (var i = 0; i < PARTICLE_COUNT; i++) {
+                    particles.push(new Particle());
+                    particles[i].y = Math.random() * H;
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, W, H);
+                for (var i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+                }
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            init();
+            animate();
+        })();
+    </script>
+</body>
+</html>
